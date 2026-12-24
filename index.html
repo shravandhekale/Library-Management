@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFG Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GFG Library</h1>
+  <p>Add books, register students, and check books out and back in.</p>
+  <div id="shelf" aria-label="Books on the shelf"></div>
+</header>
+<p id="msg" role="status"></p>
+<main>
+  <section>
+    <h2>Catalogue</h2>
+    <form id="search">
+      <select name="by" aria-label="Search by"><option value="sno">Serial no.</option><option value="author">Author</option></select>
+      <input name="q" placeholder="Search books" aria-label="Search books">
+      <button>Search</button>
+      <button type="reset">Show all</button>
+    </form>
+    <div class="scroll"><table><thead><tr><th>S.No</th><th>Name</th><th>Author</th><th>Available</th><th>Total</th></tr></thead><tbody id="books"></tbody></table></div>
+  </section>
+
+  <div class="cards">
+    <form id="add"><h2>Add a book</h2>
+      <label>Serial no. <input name="sno" type="number" min="1" required></label>
+      <label>Book name <input name="name" required></label>
+      <label>Author <input name="author" required></label>
+      <label>Quantity <input name="qty" type="number" min="1" required></label>
+      <button>Add book</button></form>
+    <form id="upgrade"><h2>Add more copies</h2>
+      <label>Serial no. <input name="sno" type="number" required></label>
+      <label>Copies to add <input name="qty" type="number" min="1" required></label>
+      <button>Add copies</button></form>
+    <form id="register"><h2>Register a student</h2>
+      <label>Student name <input name="name" required></label>
+      <label>Registration no. <input name="reg" required></label>
+      <button>Register student</button></form>
+    <form id="checkout"><h2>Check out a book</h2>
+      <label>Registration no. <input name="reg" required></label>
+      <label>Book serial no. <input name="sno" type="number" required></label>
+      <button>Check out</button></form>
+    <form id="checkin"><h2>Check in a book</h2>
+      <label>Registration no. <input name="reg" required></label>
+      <label>Book serial no. <input name="sno" type="number" required></label>
+      <button>Check in</button></form>
+  </div>
+
+  <section>
+    <h2>Registered students</h2>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Reg. no.</th><th>Borrowed books</th></tr></thead><tbody id="students"></tbody></table></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
